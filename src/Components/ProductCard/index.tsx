@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { ParagraphSlice } from "../../functions/ParagraphSlice";
 import type { IProduct } from "../../interfaces";
 import Button from "../../UI/Button";
@@ -54,4 +55,4 @@ const ProductCard = ({ product, openRemoveModel, setModelEditInputs, openModelEd
     );
 };
 
-export default ProductCard;
+export default memo(ProductCard);

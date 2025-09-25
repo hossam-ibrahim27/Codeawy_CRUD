@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from "react";
+import { type InputHTMLAttributes, memo } from "react";
 
 const Input = ({ ...reset }: InputHTMLAttributes<HTMLInputElement>) => {
     return (
@@ -8,4 +8,4 @@ const Input = ({ ...reset }: InputHTMLAttributes<HTMLInputElement>) => {
     );
 };
 
-export default Input;
+export default memo(Input);

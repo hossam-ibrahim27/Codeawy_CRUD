@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import { type HTMLAttributes, memo } from "react";
 
 interface IProps extends HTMLAttributes<HTMLSpanElement> {
     backColor: string;
@@ -13,4 +13,4 @@ const CircleColor = ({ variant, backColor, ...reset }: IProps) => {
     );
 };
 
-export default CircleColor;
+export default memo(CircleColor);

@@ -89,7 +89,7 @@ export const ProductsData: IProduct[] = [
         description: "Classic skate shoes with suede accents and durable canvas.",
         imageURL: productImage9,
         category: { type: "Nike", imageCategory: productImage9, },
-        price: "85", colors: ["#1976D2", "#303F9F", "#303F9F", "#00ACC1"],
+        price: "85", colors: ["#1976D2", "#FF7043", "#303F9F", "#00ACC1"],
     },
     {
         id: "10",

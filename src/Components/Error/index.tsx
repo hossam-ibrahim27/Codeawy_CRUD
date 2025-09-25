@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 interface IProps {
     msg: string;
 }
@@ -10,4 +12,4 @@ const Error = ({ msg }: IProps) => {
     );
 };
 
-export default Error;
+export default memo(Error);
