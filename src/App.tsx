@@ -1,4 +1,4 @@
-import { Fragment, useState, type ChangeEvent, type FormEvent } from "react";
+import { Fragment, useCallback, useState, type ChangeEvent, type FormEvent } from "react";
 import ProductCard from "./Components/ProductCard";
 import { Category, CircleColorsData, ModelInputs, ProductsData } from "./data";
 import type { IProduct, IValidateModelInputs } from "./interfaces";
@@ -11,6 +11,8 @@ import CircleColor from "./UI/CircleColor";
 import SelectedList from "./UI/SelectedList";
 import type { TProduct } from "./Types";
 import toast, { Toaster } from 'react-hot-toast';
+import { useSelector } from "react-redux";
+import { cartSelector } from "./app/features/cart/cartSlice";
 
 
 
@@ -19,7 +21,7 @@ const App = () => {
     title: "", description: "", price: "", colors: [], imageURL: "",
     category: {
       type: "", imageCategory: ""
-    }
+    }, quantity: 0
   }
   const defaultError = {
     title: "",
@@ -28,6 +30,7 @@ const App = () => {
     price: "",
     colors: ""
   }
+  const { cartItems } = useSelector(cartSelector);
   //@/*  ---------------------------- *** Sates *** ------------------------------ */
   // @ 1) Adding
   const [productsList, setProductList] = useState<IProduct[]>(ProductsData);
@@ -46,14 +49,14 @@ const App = () => {
   //@/*  ---------------------------- *** Handler *** ------------------------------ */
   // @ 1) Adding
   //* Open Close Model
-  const openModel = () => setIsOpen(true)
-  const closeModel = () => setIsOpen(false);
+  const openModel = useCallback(() => setIsOpen(true), []);
+  const closeModel = useCallback(() => setIsOpen(false), []);
   //* Catch Input Values
-  const onChangeHandler = (evt: ChangeEvent<HTMLInputElement>): void => {
+  const onChangeHandler = useCallback((evt: ChangeEvent<HTMLInputElement>): void => {
     const { value, name } = evt.target;
-    setModelInputs({ ...modelInputs, [name]: value });
-    setErrorHandling({ ...errorHandling, [name]: "" });
-  }
+    setModelInputs(prev => ({ ...prev, [name]: value }));
+    setErrorHandling(prev => ({ ...prev, [name]: "" }));
+  }, [])
   //* Submit New Product
   const submitHandler = (evt: FormEvent<HTMLFormElement>): void => {
     evt.preventDefault();
@@ -88,14 +91,14 @@ const App = () => {
   }
 
   // @ 2) Editing
-  const openModelEdit = () => setIsOpenEditModel(true)
-  const closeModelEdit = () => setIsOpenEditModel(false);
+  const openModelEdit = useCallback(() => setIsOpenEditModel(true), []);
+  const closeModelEdit = useCallback(() => setIsOpenEditModel(false), []);
   //* Catch Input Values
-  const onChangeEditHandler = (evt: ChangeEvent<HTMLInputElement>): void => {
+  const onChangeEditHandler = useCallback((evt: ChangeEvent<HTMLInputElement>): void => {
     const { value, name } = evt.target;
-    setModelEditInputs({ ...modelEditInputs, [name]: value });
-    setErrorHandling({ ...errorHandling, [name]: "" });
-  }
+    setModelEditInputs(prev => ({ ...prev, [name]: value }));
+    setErrorHandling(prev => ({ ...prev, [name]: "" }));
+  }, [])
   const submitEditHandler = (evt: FormEvent<HTMLFormElement>): void => {
     evt.preventDefault();
     const { title, imageURL, description, price } = modelEditInputs;
@@ -130,7 +133,7 @@ const App = () => {
     closeModelEdit();
   }
   // @ 3) Remove
-  const openRemoveModel = () => setIsOpenRemoveModel(true)
+  const openRemoveModel = useCallback(() => setIsOpenRemoveModel(true), []);
   const closeRemoveModel = () => setIsOpenRemoveModel(false);
   const submitRemoveHandler = (evt: FormEvent<HTMLFormElement>): void => {
     evt.preventDefault();
@@ -163,8 +166,8 @@ const App = () => {
       <Error msg={errorHandling[name]} />
     </div>
   ));
-  const renderCircleColor = CircleColorsData.map((color, idx) => (
-    <CircleColor key={`${color}_${idx}`} variant="cursor-pointer" backColor={color} onClick={() => {
+  const renderCircleColor = CircleColorsData.map((color) => (
+    <CircleColor key={color} variant="cursor-pointer" backColor={color} onClick={() => {
       if (temporaryColors.includes(color)) {
         setTemporaryColors(temporaryColors.filter(item => item !== color));
         return;
@@ -178,8 +181,8 @@ const App = () => {
     }}
     />
   ));
-  const renderTemporaryColors = temporaryColors.map((color, idx) => (
-    <Fragment key={`${color}_${idx}`}>
+  const renderTemporaryColors = temporaryColors.map((color) => (
+    <Fragment key={color}>
       <div className="p-2 rounded-md" style={{ backgroundColor: color }}>{color}</div>
     </Fragment>
   ))
@@ -191,8 +194,8 @@ const App = () => {
       <Error msg={errorHandling[name]} />
     </div>
   ));
-  const renderTemporaryColorsEdit = temporaryColors.concat(modelEditInputs.colors).map((color, idx) => (
-    <Fragment key={`${color}_${idx}`}>
+  const renderTemporaryColorsEdit = temporaryColors.concat(modelEditInputs.colors).map((color) => (
+    <Fragment key={color}>
       <div className="p-2 rounded-md" style={{ backgroundColor: color }}>{color}</div>
     </Fragment>
   ))
@@ -202,6 +205,7 @@ const App = () => {
       <div className="@md:w-[85%] mx-auto">
         <div className="flex justify-between items-center mb-12">
           <h2 className="font-bold text-3xl text-slate-800"><span className="text-rose-500">P</span>roducts<span className="text-rose-500">L</span>ist</h2>
+          <span>Cart{cartItems.length}</span>
           <Button type='button' buttonWidth='w-fit' variant="bg-slate-800 px-3" onClick={openModel}>Add New Product</Button>
         </div>
         {/*//@ 1) Adding */}

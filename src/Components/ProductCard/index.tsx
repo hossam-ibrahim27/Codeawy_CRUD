@@ -1,8 +1,11 @@
+import { memo } from "react";
 import { ParagraphSlice } from "../../functions/ParagraphSlice";
 import type { IProduct } from "../../interfaces";
 import Button from "../../UI/Button";
 import CircleColor from "../../UI/CircleColor";
 import Image from "../../UI/Image";
+import { useAppDispatch } from "../../app/store";
+import { addItemAction } from "../../app/features/cart/cartSlice";
 interface IProps {
     product: IProduct;
     setModelEditInputs: (product: IProduct) => void;
@@ -12,6 +15,10 @@ interface IProps {
     openRemoveModel: () => void;
 }
 const ProductCard = ({ product, openRemoveModel, setModelEditInputs, openModelEdit, index, setProductIndexInList }: IProps) => {
+    const dispatch = useAppDispatch();
+
+
+
     const { imageURL, title, description, category, price, colors } = product;
     //@/*  ---------------------------- *** Renders *** ------------------------------ */
     const renderCircleColor = colors.map((color) => (
@@ -50,8 +57,11 @@ const ProductCard = ({ product, openRemoveModel, setModelEditInputs, openModelEd
                 <Button type="button" buttonWidth="w-full" variant="bg-slate-800" onClick={onEditHandler}>Edit</Button>
                 <Button type="button" buttonWidth="w-full" variant="bg-rose-600" onClick={onRemoveHandler}>Remove</Button>
             </div>
+            <Button type="button" buttonWidth="w-full" variant="bg-slate-800 mt-4"
+                onClick={() => dispatch(addItemAction(product))}
+            >Add to Cart</Button>
         </div >
     );
 };
 
-export default ProductCard;
+export default memo(ProductCard);

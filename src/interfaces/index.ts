@@ -8,6 +8,7 @@ export interface IProduct {
     price: string,
     colors: string[],
     category: ICategory;
+    quantity: number;
 }
 export interface IModelInputs {
     label: string;
